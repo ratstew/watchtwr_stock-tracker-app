@@ -12,7 +12,7 @@ const SignInPage = () => {
                     height={32}
                     className="mx-auto mb-10 h-10 w-auto"
                 />
-                <h1 className="mb-6 text-2xl font-semibold text-gray-100">Sign in</h1>
+                <h1 className="mb-6 text-2xl font-semibold text-gray-100">Sign In</h1>
                 <SignInForm />
                 <p className="mt-6 text-center text-sm text-gray-500">
                     Demo login: do not enter a real password.

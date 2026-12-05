@@ -40,7 +40,7 @@ const SignInForm = () => {
                 />
             </div>
 
-            <button type="submit" className="yellow-btn w-full">Sign in</button>
+            <button type="submit" className="yellow-btn w-full">Sign In</button>
         </form>
     );
 };

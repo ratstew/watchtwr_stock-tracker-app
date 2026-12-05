@@ -1,8 +1,13 @@
+import StockSearch from "@/components/StockSearch";
+
 const SearchPage = () => {
     return (
-        <section className="py-20 text-center">
+        <section className="mx-auto w-full max-w-4xl">
             <h1 className="mb-2 text-2xl font-semibold text-gray-100">Search</h1>
-            <p>Stock search is coming soon.</p>
+            <p className="mb-8 text-sm text-gray-500">
+                Find companies listed on Nasdaq Stockholm by name, ticker or sector.
+            </p>
+            <StockSearch />
         </section>
     );
 };
