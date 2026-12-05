@@ -59,7 +59,7 @@ const UserDropdown = () => {
                     className="cursor-pointer gap-2 text-red-400 hover:text-red-300 focus:text-red-300"
                 >
                     <LogOut className="h-4 w-4" />
-                    Sign out
+                    Sign Out
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>

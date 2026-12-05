@@ -13,12 +13,12 @@ const Page = () => {
                 </div>
 
                 <div className="min-w-0">
-                    <h1 className="mb-4 text-2xl font-semibold text-gray-100">Market overview</h1>
+                    <h1 className="mb-4 text-2xl font-semibold text-gray-100">Market Overview</h1>
                     <TradingViewChart height={600} />
                 </div>
 
                 <div className="min-w-0">
-                    <h2 className="mb-4 text-2xl font-semibold text-gray-100">OMXS30 heatmap</h2>
+                    <h2 className="mb-4 text-2xl font-semibold text-gray-100">OMXS30 Heatmap</h2>
                     <TradingViewHeatmap height={600} />
                 </div>
 
@@ -28,7 +28,7 @@ const Page = () => {
                 </div>
 
                 <div className="min-w-0">
-                    <h2 className="mb-4 text-2xl font-semibold text-gray-100">Economic calendar</h2>
+                    <h2 className="mb-4 text-2xl font-semibold text-gray-100">Economic Calendar</h2>
                     <TradingViewEconomicCalendar height={600} />
                 </div>
             </section>
