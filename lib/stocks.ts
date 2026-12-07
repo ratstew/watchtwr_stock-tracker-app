@@ -42,3 +42,17 @@ export const STOCKS: Stock[] = [
     { symbol: "TELIA", name: "Telia Company", sector: "Communications", exchange: EXCHANGE },
     { symbol: "VOLV_B", name: "Volvo B", sector: "Industrials", exchange: EXCHANGE },
 ];
+
+// TradingView needs the exchange prefix, e.g. OMXSTO:VOLV_B. Verify new symbols in TradingView.
+const TRADINGVIEW_PREFIX: Record<string, string> = {
+    "Nasdaq Stockholm": "OMXSTO",
+    "Nasdaq Copenhagen": "OMXCOP",
+    "Nasdaq": "NASDAQ",
+};
+
+export const getStock = (symbol: string) => STOCKS.find((stock) => stock.symbol === symbol);
+
+export const getTradingViewSymbol = ({ symbol, exchange }: Stock) => {
+    const prefix = TRADINGVIEW_PREFIX[exchange];
+    return prefix ? `${prefix}:${symbol}` : symbol;
+};
