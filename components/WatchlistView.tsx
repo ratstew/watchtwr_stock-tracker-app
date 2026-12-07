@@ -40,19 +40,34 @@ const WatchlistView = () => {
                     >
                         <div>
                             <p className="font-mono text-sm text-yellow-500">{symbol}</p>
-                            <h2 className="mt-1 text-lg font-semibold text-gray-100">{name}</h2>
+                            <h2 className="mt-1 text-lg font-semibold">
+                                <Link
+                                    href={`/stocks/${symbol}`}
+                                    className="text-gray-100 transition-colors hover:text-yellow-500"
+                                >
+                                    {name}
+                                </Link>
+                            </h2>
                             <p className="mt-1 text-sm text-gray-500">
                                 {sector} · {exchange}
                             </p>
                         </div>
+                        <div className="flex items-center justify-between">
+                        <Link
+                            href={`/stocks/${symbol}`}
+                            className="text-sm font-medium text-yellow-500 transition-colors hover:text-yellow-400"
+                        >
+                            View details →
+                        </Link>
                         <button
                             type="button"
                             onClick={() => remove(symbol)}
                             aria-label={`Remove ${name} from watchlist`}
-                            className="w-fit cursor-pointer text-sm font-medium text-gray-400 transition-colors hover:text-red-400"
+                            className="cursor-pointer text-sm font-medium text-gray-400 transition-colors hover:text-red-400"
                         >
                             Remove
                         </button>
+                        </div>
                     </li>
                 ))}
             </ul>

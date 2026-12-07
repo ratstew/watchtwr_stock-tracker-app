@@ -16,6 +16,7 @@ export const STOCKS: Stock[] = [
     { symbol: "ASSA_B", name: "ASSA ABLOY B", sector: "Industrials", exchange: EXCHANGE },
     { symbol: "ATCO_A", name: "Atlas Copco A", sector: "Industrials", exchange: EXCHANGE },
     { symbol: "AZN", name: "AstraZeneca", sector: "Health Technology", exchange: EXCHANGE },
+    { symbol: "CHEMM", name: "ChemoMetec", sector: "Health Technology", exchange: "Nasdaq Copenhagen" },
     { symbol: "BOL", name: "Boliden", sector: "Materials", exchange: EXCHANGE },
     { symbol: "ELUX_B", name: "Electrolux B", sector: "Consumer Durables", exchange: EXCHANGE },
     { symbol: "EPI_A", name: "Epiroc A", sector: "Industrials", exchange: EXCHANGE },
@@ -29,6 +30,7 @@ export const STOCKS: Stock[] = [
     { symbol: "INVE_B", name: "Investor B", sector: "Finance", exchange: EXCHANGE },
     { symbol: "NDA_SE", name: "Nordea Bank", sector: "Finance", exchange: EXCHANGE },
     { symbol: "NIBE_B", name: "NIBE Industrier B", sector: "Industrials", exchange: EXCHANGE },
+    { symbol: "PLTR", name: "Palantir Technologies", sector: "Technology", exchange: "Nasdaq" },
     { symbol: "SAAB_B", name: "Saab B", sector: "Aerospace & Defense", exchange: EXCHANGE },
     { symbol: "SAND", name: "Sandvik", sector: "Industrials", exchange: EXCHANGE },
     { symbol: "SEB_A", name: "SEB A", sector: "Finance", exchange: EXCHANGE },
@@ -40,3 +42,17 @@ export const STOCKS: Stock[] = [
     { symbol: "TELIA", name: "Telia Company", sector: "Communications", exchange: EXCHANGE },
     { symbol: "VOLV_B", name: "Volvo B", sector: "Industrials", exchange: EXCHANGE },
 ];
+
+// TradingView needs the exchange prefix, e.g. OMXSTO:VOLV_B. Verify new symbols in TradingView.
+const TRADINGVIEW_PREFIX: Record<string, string> = {
+    "Nasdaq Stockholm": "OMXSTO",
+    "Nasdaq Copenhagen": "OMXCOP",
+    "Nasdaq": "NASDAQ",
+};
+
+export const getStock = (symbol: string) => STOCKS.find((stock) => stock.symbol === symbol);
+
+export const getTradingViewSymbol = ({ symbol, exchange }: Stock) => {
+    const prefix = TRADINGVIEW_PREFIX[exchange];
+    return prefix ? `${prefix}:${symbol}` : symbol;
+};

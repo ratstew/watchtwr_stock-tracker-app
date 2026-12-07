@@ -1,5 +1,6 @@
 'use client';
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { STOCKS } from "@/lib/stocks";
 import { useWatchlist } from "@/lib/watchlist";
@@ -61,7 +62,14 @@ const StockSearch = () => {
                         <tbody className="divide-y divide-gray-600 bg-gray-800">
                             {results.map(({ symbol, name, sector, exchange }) => (
                                 <tr key={symbol} className="transition-colors hover:bg-gray-700">
-                                    <td className="px-4 py-3 font-medium text-gray-100">{name}</td>
+                                    <td className="px-4 py-3 font-medium">
+                                        <Link
+                                            href={`/stocks/${symbol}`}
+                                            className="text-gray-100 transition-colors hover:text-yellow-500"
+                                        >
+                                            {name}
+                                        </Link>
+                                    </td>
                                     <td className="px-4 py-3 font-mono text-yellow-500">{symbol}</td>
                                     <td className="hidden px-4 py-3 sm:table-cell">{sector}</td>
                                     <td className="hidden px-4 py-3 md:table-cell">{exchange}</td>
